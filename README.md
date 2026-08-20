@@ -56,6 +56,13 @@ Download the sources via `git clone` or by downloading a [ZIP archive](https://g
 Then, simply run the build script `build.sh` (Linux) or `build.bat` (Windows).\
 This should produce the PDF result from LaTeX, and the EPUB/MOBI converted result using TeX4ht.
 
+A script is included that extracts all lyrics from the LaTeX files, does some processing, and stores
+them in JSON format. The file also serves as input for the Gizz browser game.
+
+```sh
+python3 extract-lyrics.py all_lyrics.json lyrics/*.tex
+```
+
 ## Notes
 
 A big thanks to @michal-h21 for creating the TeX4ebook package: https://github.com/michal-h21/tex4ebook
