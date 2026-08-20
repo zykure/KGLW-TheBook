@@ -1,4 +1,6 @@
 #!/bin/bash
+#
+# Create a GitHub release with the ebook output files.
 
 REL_NAME=$(date +'%Y.%m.%d')
 REL_TITLE="${REL_NAME}"

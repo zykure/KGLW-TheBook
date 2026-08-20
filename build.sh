@@ -1,4 +1,6 @@
 #!/bin/bash
+#
+# Build the ebook from LaTeX sources.
 
 if [ ! -f "cover-image.xbb" ]; then
     ebb -x cover-image.jpg
