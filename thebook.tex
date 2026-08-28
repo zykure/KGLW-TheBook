@@ -1,285 +1,8 @@
-\documentclass[a4paper,12pt,titlepage]{report}
-
-% Create a simple test if Tex4ht is loaded
-% This is used to determine if the book is compiled with TeX4ht or not.
-\makeatletter
-\@ifpackageloaded{tex4ht}{\def\iftex4ht{\iftrue}}
-                         {\def\iftex4ht{\iffalse}}
-\makeatother
-
-\usepackage[a4paper,total={6.5in,9in}]{geometry}
-\usepackage[skip=0pt plus1pt, indent=0pt]{parskip}
-\usepackage{setspace}
-\usepackage{relsize}
-\iftex4ht
-\else
-    \usepackage{CrimsonPro}
-    \let\oldnormalfont\normalfont
-    \def\normalfont{\oldnormalfont\mdseries}
-    \usepackage[T1]{fontenc}
-\fi
-\usepackage[utf8]{inputenc}
-\ifdefined\HCode
-	\usepackage[xindy,noautomatic]{imakeidx}
-\else
-	\usepackage[]{imakeidx}
-\fi
-\usepackage{tex4ebook}
-\usepackage{ifthen}
-\usepackage{fancyhdr}
-\usepackage{titlesec}
-\usepackage{contour}
-\usepackage[normalem]{ulem}
-\usepackage[defaultlines=3,all]{nowidow}
-\usepackage{needspace}
-%\usepackage{lastpage}
-\usepackage[nodayofweek]{datetime}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage[hyperindex=true]{hyperref}
-
-% Adjust PDF hyperlinks
-\hypersetup{
-    colorlinks=true,
-    linkcolor=blue,
-    filecolor=magenta,
-    urlcolor=cyan,
-    pdftitle={KGLW - The Book of Lyrics},
-    %pdfpagemode=fullscreen,
-    bookmarks=true,
-    bookmarksopen=true,
-}
-
-% Disable hyphenation
-\tolerance=1
-\emergencystretch=\maxdimen
-\hyphenpenalty=10000
-\hbadness=10000
-
-% Avoid single lines on pages (widows/orphans)
-\widowpenalty=10000
-\clubpenalty=10000
-
-% Remove lettergroups from EPUB index
-\providecommand*\lettergroupDefault[1]{}
-\providecommand*\lettergroup[1]{}
-\providecommand*\indexspace{}
-
-% Make alphabetical song index (using style file)
-\makeindex[intoc,name=songs,columns=2,title={Song Index},options={-s thebook.ist}]
-
-% Make word index (using style file, split page ranges)
-\makeindex[intoc,columns=2,title={Word Index},options={-s thebook.ist -r}]
-
-% Setup title page
-\title{%
-    \Huge%
-    \centering%
-    \iftex4ht%
-        \includegraphics[width=0.6\linewidth]{cover-image.jpg}\\[1em]%
-    \else
-        \includegraphics[width=0.8\linewidth]{cover-image.jpg}\\[2em]%
-    \fi
-    The Book\\%
-    {\relscale{0.8} of Lyrics}%
-}
-\author{King Gizzard \& the Lizard Wizard}
-\date{\textit{\relscale{0.8} Edition of \today}}
-
-% Adjust head height for fancyhdr
-\setlength{\headheight}{15pt}
-\addtolength{\topmargin}{-3pt}
-
-% This must be here, because defaults are set and renewcommand for section marks will work.
-\pagestyle{fancy}
-
-% Setup page headers/footers
-\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
-\renewcommand{\sectionmark}[1]{\markright{\thesection\ #1}}
-
-% Define default page style, with header line and page numbers
-\fancypagestyle{fancy}{%
-	\fancyhf{} % clear all fields
-	\renewcommand{\headrulewidth}{1pt}
-	\lhead{\nouppercase{\leftmark}}
-	\rhead{\nouppercase{\textit{\rightmark}}}
-	\lfoot{}
-	%\cfoot{\thepage / \pageref{LastPage}}
-	\cfoot{--\,\thepage\,--}
-	\rfoot{}
-}
-
-% Redefine plain style to add page numbers on chapter start
-\fancypagestyle{plain}{
-	\fancyhf{} % clear all fields
-	\renewcommand{\headrulewidth}{0pt}
-	%\cfoot{\thepage / \pageref{LastPage}}
-	\cfoot{--\,\thepage\,--}
-}
-
-\pagestyle{empty}
-
-% Setup word underlining
-\renewcommand{\ULdepth}{1.8pt}
-\contourlength{0.8pt}
-
-\renewcommand{\underline}[1]{%
-    \uline{\phantom{#1}}%
-    \llap{\contour{white}{#1}}%
-}
-
-% Center chapter titles and set spacing
-\titleformat{\chapter}[display]
-    {\normalfont\huge\bfseries\centering}
-    {\centering\chaptertitlename\ \thechapter}{20pt}{\Huge}
-\titlespacing*{\chapter}
-    {0pt}{20pt}{40pt}
-
-% Smart page break (when not enough space is left on the page)
-\newcommand{\smartpagebreak}{%
-	\Needspace{0.22\textheight}%
-}
-
-% Each section starts a new page (using smart page breaks)
-\newcommand\sectionbreak{%
-	\smartpagebreak%
-}
-
-% Fix TeX4ht issues where some commands are undefined
-\ifdefined\theHchapter\else\newcommand\theHchapter{\Alph{chapter}}\fi
-
-% Fix TeX4ht issue with non-escaped ampersand (&) characters in index entries
-\newcommand{\textamp}{\ifdefined\HCode\string&\else\&\fi}
-\newcommand{\textdol}{\ifdefined\HCode\string$\else\$\fi}
-\newcommand{\textexcl}{\ifdefined\HCode\string!\else\string"!\fi}
-
-%======================================================================
+\input{preamble.tex}
 
 \begin{document}
 
-% Define some shortcuts
-
-% Helper function: add lowercase word to index.
-% args: text
-\newcommand{\lindex}[1]{%
-  \lowercase{\def\temp{#1}}%
-  \expandafter\index\expandafter{\temp}%
-}
-
-% Begin new album chapter.
-% args: toc-title, title
-\NewDocumentCommand{\album}{O{} m}{%
-    \ifthenelse{\equal {#1}{}}{%
-        \chapter{#2}%
-    }{%
-        \chapter[#1]{#2}%
-    }%
-    \nopagebreak%
-}
-
-% Add album subtitle.
-% args: text
-\NewDocumentCommand{\albumsubtitle}{m}{%
-    \vspace*{-3em}%
-    \begin{centering}%
-        \bfseries%
-        #1%
-    \end{centering}%
-    \vspace*{2em}%
-}
-
-% Add album artwork.
-% args: filename
-\NewDocumentCommand{\artwork}{m}{%
-    \vspace*{-2em}%
-    \nopagebreak%
-    \begin{center}%
-		\iftex4ht%
-			\includegraphics[width=0.5\linewidth]{artworks/#1}%
-		\else%
-			\includegraphics[width=0.5\linewidth]{artworks/#1}%
-		\fi%
-    \end{center}%
-    \nopagebreak%
-}
-
-% Add album release date.
-% args: year, month, day
-\NewDocumentCommand{\released}{m m m}{%
-    \vspace*{-1em}%
-    \nopagebreak%
-    \begin{center}%
-        \textit{Released: \shortdate\formatdate{#3}{#2}{#1}}%
-    \end{center}%
-    \iftex4ht%
-        \newpage%
-    \fi%
-    \nopagebreak%
-}
-
-% Add song title (with optional args for special entry in index/table of contents)
-% args: index-title, toc-title, title
-\NewDocumentCommand{\song}{O{} O{} m}{%
-    \ifthenelse{\equal {#2}{}}{%
-        \section[#3]{#3}%
-    }{%
-        \section[#2]{#3}%
-    }%
-    \ifthenelse{\equal {#1}{}}{%
-        \index[songs]{#3}%
-    }{%
-        \index[songs]{#1}%
-    }%
-    \nopagebreak%
-}
-
-% Add credits for song lyrics ("Written by: xyz").
-% args: text
-\newcommand{\writtenby}[1]{%
-    \nopagebreak%
-    \textscale{.75}{[Written by: \textit{#1}]}%
-	\newline\vspace{-.4\baselineskip}%
-    \nopagebreak%
-}
-
-% Add note on vocals for song lyrics.
-% args: text
-\newcommand{\vocalsby}[1]{%
-    \nopagebreak%
-    \textscale{.875}{[#1:]}%
-	\newline\vspace{-.3\baselineskip}%
-    \nopagebreak%
-}
-
-% Add note on vocals for song lyrics.
-% args: text
-\newcommand{\songsection}[1]{%
-    \nopagebreak%
-    \textscale{.875}{\textbf{#1}}%
-	\newline\vspace{-.3\baselineskip}%
-    \nopagebreak%
-}
-
-% Add a note to the song lyrics.
-% args: text
-\NewDocumentCommand{\note}{m}{%
-    \nopagebreak%
-    \emph{#1}\newline%
-    \nopagebreak%
-}
-
-% Highlight a word/phrase and add it to the word index (lowercase.)
-% args: text
-\NewDocumentCommand{\word}{O{} m}{%
-	\ifthenelse{\equal {#1}{}}{%
-        \lindex{#2}%
-    }{%
-        \lindex{#1}%
-    }%
-	%\underline{#2}%
-	%\emph{#2}%
-	\hyperref[ref:index:words]{#2}%
-}
+%======================================================================
 
 % Make title page
 \maketitle
@@ -290,9 +13,10 @@
 
 \pagestyle{fancy}
 
-% Add lyrics
-% (EPs)
-\pagenumbering{roman}
+%======================================================================
+
+% Add lyrics (EPs)
+\pagenumbering{Roman}
 \renewcommand\chaptername{EP}%
 \setcounter{chapter}{0}
 \renewcommand{\thechapter}{\Roman{chapter}}%
@@ -301,8 +25,9 @@
 \include{lyrics/willoughbys-beach}							% DONE
 \include{lyrics/teenage-gizzard}							% DONE
 
-% Add lyrics
-% (Albums)
+%======================================================================
+
+% Add lyrics (LPs)
 \pagenumbering{arabic}
 \renewcommand{\chaptername}{Album}%
 \setcounter{chapter}{0}
@@ -338,10 +63,20 @@
 \include{lyrics/phantom-island}								% DONE
 \include{lyrics/alien-metal}								% DONE
 
-% Print table of contents
+%======================================================================
+
+% Add extras
 \clearpage
-\pagenumbering{Roman}
+\pagenumbering{roman}
+\renewcommand\chaptername{Appendix}%
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{}%
+\renewcommand{\theHchapter}{}%
+\setcounter{section}{0}
+\renewcommand{\thesection}{\arabic{section}}%
 \pagestyle{plain}
+
+% Print table of contents
 \iftex4ht
 	% no TOC added here
 \else
@@ -351,6 +86,10 @@
 	\tableofcontents
 	\thispagestyle{plain}
 \fi
+
+% Print liner notes
+\clearpage
+\include{notes}
 
 % Print song index
 \clearpage
