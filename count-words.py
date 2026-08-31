@@ -4,6 +4,28 @@ import sys, json
 import matplotlib.pyplot as plt
 from matplotlib import cm, colors
 
+# Allowed characters to keep (any others are removed from words)
+PRINTABLE_CHARS = \
+    r"0123456789abcdefghijklmnopqrstuvwxyz-' "
+
+# List of words to exclude (besides wordlists, see below)
+EXCLUDED_WORDS = [
+]
+
+# Minimum length of words to consider (excl. apostrophes)
+MIN_LENGTH = 5
+
+# Maximum number of words to show
+MAX_WORDS = 25
+
+# Default colomap for plots
+COLORMAP = "PuBuGn_r"
+
+# If true, show plots while program is running
+SHOW_PLOTS = True
+
+##
+
 def read_lyrics():
     with open('all_lyrics.json') as f:
         lyrics = json.loads(f.read())
@@ -26,16 +48,21 @@ def get_stats(lyrics, wordlist_incl=[], wordlist_excl=[]):
 
     for album in lyrics['albums']:
         album_name = album['name']
+
         for song in album['songs']:
             song_name = song['name']
+
             for line in song['lyrics']:
                 line = ''.join(filter(lambda x: x in PRINTABLE_CHARS, line.lower()))
+
                 for word in line.split():
                     num_total += 1
+
                     if word in EXCLUDED_WORDS:
                         num_excluded += 1
                         continue
-                    if len(word) < MIN_LENGTH:
+                    word_len = len(word) - word.count("'") # ignore apostrophes
+                    if word_len < MIN_LENGTH:
                         num_excluded += 1
                         continue
                     if wordlist_incl and word not in wordlist_incl:
@@ -44,6 +71,7 @@ def get_stats(lyrics, wordlist_incl=[], wordlist_excl=[]):
                     if wordlist_excl and word in wordlist_excl:
                         num_excluded += 1
                         continue
+
                     if word not in stats:
                         stats[word] = 1
                     else:
@@ -58,6 +86,7 @@ def get_stats(lyrics, wordlist_incl=[], wordlist_excl=[]):
 
     print()
     print(f"A total of {num_total} words was processed, {num_excluded} were excluded by filters.")
+    print()
 
     return (sorted_stats, num_total, num_excluded)
 
@@ -77,31 +106,19 @@ def plot_stats(sorted_stats, num_total: int, num_excluded: int, title: str, cmap
     ax.tick_params('x', rotation=45)
     #ax.set_yticks([])
     ax.set_ylabel('No. of occurrences')
-    ax.set_title(f'{num_total} words total, {num_excluded} excluded from plot. Filters: {title}')
+    ax.set_title(f'{num_total} words total, {num_excluded} excluded from plot ({100*num_excluded/num_total:.0f}%)' + \
+        f'. Filters: {title}.')
     plt.suptitle(f'Top-{num_words:d} of most used words in Gizz songs', fontsize=16)
-
     plt.tight_layout()
+
     filename = f"words-{title}.png"
     plt.savefig(filename, dpi=100)
+
     print(f"Plot saved to file: {filename}")
+    print()
 
     if SHOW_PLOTS:
         plt.show()
-
-
-PRINTABLE_CHARS = \
-    r"0123456789abcdefghijklmnopqrstuvwxyz-' "
-
-EXCLUDED_WORDS = [
-]
-
-MAX_WORDS = 25
-
-MIN_LENGTH = 5
-
-COLORMAP = "PuBuGn_r"
-
-SHOW_PLOTS = True
 
 ##
 
