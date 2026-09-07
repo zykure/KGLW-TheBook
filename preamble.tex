@@ -28,6 +28,7 @@
 \usepackage{ifthen}
 \usepackage{fancyhdr}
 \usepackage{titlesec}
+\usepackage{mfirstuc}
 \usepackage{contour}
 \usepackage[normalem]{ulem}
 \usepackage[defaultlines=3,all]{nowidow}
@@ -160,7 +161,14 @@
 % Helper function: add lowercase word to index.
 % args: text
 \newcommand{\lindex}[1]{%
-  \lowercase{\def\temp{#1}}%
+  \capitalisewords{\def\temp{#1}}%
+  \expandafter\index\expandafter{\temp}%
+}
+
+% Helper function: add uppercase word to index.
+% args: text
+\newcommand{\uindex}[1]{%
+  \uppercase{\def\temp{#1}}%
   \expandafter\index\expandafter{\temp}%
 }
 
@@ -273,6 +281,19 @@
         \lindex{#2}%
     }{%
         \lindex{#1}%
+    }%
+	%\underline{#2}%
+	%\emph{#2}%
+	\hyperref[ref:index:words]{#2}%
+}
+
+% Highlight a word/phrase and add it to the word index (allcaps.)
+% args: text
+\NewDocumentCommand{\wordUp}{O{} m}{%
+	\ifthenelse{\equal {#1}{}}{%
+        \uindex{#2}%
+    }{%
+        \uindex{#1}%
     }%
 	%\underline{#2}%
 	%\emph{#2}%
