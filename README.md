@@ -2,7 +2,7 @@
 
 This e-book collects all lyrics from the Australian band **King Gizzard & the Lizard Wizard**.
 
-<img src="./teaser-image.jpg" alt="Teaser image" width="400"/>
+<img src="./src/images/teaser-image.jpg" alt="Teaser image" width="400"/>
 
 I started this project in June 2025 because I wanted to read Gizz lyrics on my e-book reader while listening to their music.
 The included songs are grouped by album, and albums are added in chronological order (oldest first.)
@@ -13,11 +13,11 @@ and a word index that references selected words that are reoccuring throughout t
 
 You can download the latest version of the e-book in the following formats. EPUB and MOBI should work on most e-book reader devices.
 
-[:arrow_forward:**PDF**](https://github.com/zykure/KGLW-TheBook/raw/refs/heads/main/thebook.pdf)
+[:arrow_forward:**PDF**](https://github.com/zykure/KGLW-TheBook/raw/refs/heads/main/dist/thebook.pdf)
 
-[:arrow_forward:**EPUB**](https://github.com/zykure/KGLW-TheBook/raw/refs/heads/main/thebook.epub)
+[:arrow_forward:**EPUB**](https://github.com/zykure/KGLW-TheBook/raw/refs/heads/main/dist/thebook.epub)
 
-[:arrow_forward:**MOBI**](https://github.com/zykure/KGLW-TheBook/raw/refs/heads/main/thebook.mobi)
+[:arrow_forward:**MOBI**](https://github.com/zykure/KGLW-TheBook/raw/refs/heads/main/dist/thebook.mobi)
 
 Alternatively, head to the [Releases](https://github.com/zykure/KGLW-TheBook/releases) page to download the latest or an earlier version.
 

@@ -1,0 +1,106 @@
+\input{preamble.tex}
+
+\begin{document}
+
+%======================================================================
+
+% Make title page
+\maketitle
+
+% Make frontmatter page
+\include{frontmatter.tex}
+\pagebreak
+
+\pagestyle{fancy}
+
+%======================================================================
+
+% Add lyrics (EPs)
+\pagenumbering{Roman}
+\renewcommand\chaptername{EP}%
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{\Roman{chapter}}%
+\renewcommand{\theHchapter}{\Roman{chapter}}%
+%
+\include{lyrics/willoughbys-beach}							% DONE
+\include{lyrics/teenage-gizzard}							% DONE
+
+%======================================================================
+
+% Add lyrics (LPs)
+\pagenumbering{arabic}
+\renewcommand{\chaptername}{Album}%
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{\arabic{chapter}}%
+\renewcommand{\theHchapter}{\arabic{chapter}}%
+%
+\include{lyrics/12-bar-bruise}								% DONE
+\include{lyrics/eyes-like-the-sky}                          % DONE
+\include{lyrics/float-along}								% DONE
+\include{lyrics/oddments}                                   % DONE
+\include{lyrics/im-in-your-mind-fuzz}						% DONE
+\include{lyrics/quarters}									% DONE
+\include{lyrics/paper-mache-dream-balloon}					% DONE
+\include{lyrics/nonagon-infinity}							% DONE
+\include{lyrics/flying-microtonal-banana}					% DONE
+\include{lyrics/murder-of-the-universe}						% DONE
+\include{lyrics/sketches-of-brunswick-east}					% DONE
+\include{lyrics/polygondwanaland}							% DONE
+\include{lyrics/gumboot-soup}								% DONE
+\include{lyrics/fishing-for-fishies}						% DONE
+\include{lyrics/infest-the-rats-nest}						% DONE
+\include{lyrics/kg.tex}										% DONE
+\include{lyrics/lw.tex}										% DONE
+\include{lyrics/butterfly-3000}								% DONE
+\include{lyrics/made-in-timeland.tex}						% DONE
+\include{lyrics/omnium-gatherum.tex}                        % DONE
+\include{lyrics/ice-death-planets-mushrooms-lava.tex}       % DONE
+\include{lyrics/laminated-denim}							% DONE
+\include{lyrics/changes}									% DONE
+\include{lyrics/petrodragonic-apocalypse}					% DONE
+\include{lyrics/the-silver-cord}							% DONE
+\include{lyrics/flight-b741}								% DONE
+\include{lyrics/phantom-island}								% DONE
+\include{lyrics/alien-metal}								% DONE
+
+%======================================================================
+
+% Add extras
+\clearpage
+\pagenumbering{roman}
+\renewcommand\chaptername{Appendix}%
+\setcounter{chapter}{0}
+\renewcommand{\thechapter}{}%
+\renewcommand{\theHchapter}{}%
+\setcounter{section}{0}
+\renewcommand{\thesection}{\arabic{section}}%
+\pagestyle{plain}
+
+% Print table of contents
+\iftex4ht
+	% no TOC added here
+\else
+	\phantomsection
+	\addcontentsline{toc}{chapter}{Contents}
+	\renewcommand{\contentsname}{Table of Contents}
+	\tableofcontents
+	\thispagestyle{plain}
+\fi
+
+% Print liner notes
+\clearpage
+\include{notes}
+
+% Print song index
+\clearpage
+\phantomsection
+\printindex[songs]
+\label{ref:index:songs}
+
+% Print word index
+\clearpage
+\phantomsection
+\printindex
+\label{ref:index:words}
+
+\end{document}
