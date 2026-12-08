@@ -4,7 +4,7 @@
 # Creates PDF, EPUB and MOBI files in the `dist/` directory.
 # The temporary `build/` directory can be removed afterwards.
 
-set -o pipefail
+set -e -o pipefail
 
 REPO_ROOT="$(realpath -e $(dirname $0))"
 
@@ -17,26 +17,22 @@ DIST_DIR="${REPO_ROOT}/dist"
 if [[ ! -f "${SRC_DIR}/images/cover-image.xbb" ]]; then
     echo
     echo "-- Extracting XBB ..."
-    extractbb -x "${SRC_DIR}/images/cover-image.jpg" || exit $?
+    extractbb -x "${SRC_DIR}/images/cover-image.jpg"
 fi
 
 # Copy the entire source tree, this makes dealing with latex/tex4ebook easier
-mkdir -p "${BUILD_DIR}" || exit $?
-cp -a "${SRC_DIR}"/* "${BUILD_DIR}" || exit $?
+mkdir -p "${BUILD_DIR}"
+cp -a "${SRC_DIR}"/* "${BUILD_DIR}"
 
 ### LATEX -> PDF
 
 echo
 echo "-- Building PDF ..."
 pushd ${BUILD_DIR}
-pdflatex -output-format=pdf thebook.tex || exit $?
-
-popd
-exit 0
-
-pdflatex -output-format=pdf thebook.tex || exit $?
-makeindex thebook.idx || exit $?
-pdflatex -output-format=pdf thebook.tex || exit $?
+pdflatex -output-format=pdf thebook.tex
+pdflatex -output-format=pdf thebook.tex
+makeindex thebook.idx
+pdflatex -output-format=pdf thebook.tex
 
 ln -vf thebook.pdf "${DIST_DIR}/thebook.pdf"
 popd
@@ -46,7 +42,7 @@ popd
 echo
 echo "-- Building EPUB ..."
 pushd ${BUILD_DIR}
-tex4ebook -m index -c thebook.cfg -e thebook.mk4 -f epub thebook.tex || exit $?
+tex4ebook -m index -c thebook.cfg -e thebook.mk4 -f epub thebook.tex
 
 ln -vf thebook.epub "${DIST_DIR}"/thebook.epub
 popd
@@ -56,7 +52,7 @@ popd
 echo
 echo "-- Building MOBI ..."
 pushd ${BUILD_DIR}
-ebook-convert thebook.epub thebook.mobi || exit $?
+ebook-convert thebook.epub thebook.mobi
 
 ln -vf thebook.mobi "${DIST_DIR}"/thebook.mobi
 popd

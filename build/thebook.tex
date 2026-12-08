@@ -11,63 +11,86 @@
 
 % Make frontmatter page
 %
+\pagenumbering{Roman}%
+\pagestyle{empty}%
+%
 \include{frontmatter.tex}
 \pagebreak
+\pagebreak
 
-\pagestyle{fancy}
+% Print table of contents
+%
+\iftex4ht
+	% no TOC added here
+\else
+	\pagestyle{plain}%
+	%
+	\phantomsection
+	\addcontentsline{toc}{chapter}{Contents}
+	\renewcommand{\contentsname}{Table of Contents}
+	%
+	\tableofcontents
+	\thispagestyle{plain}
+	\pagebreak
+\fi
 
 %======================================================================
 
 % Add lyrics (EPs)
 %
-\pagenumbering{Roman}
+\pagenumbering{arabic}
+\pagestyle{fancy}
+%
 \renewcommand\chaptername{EP}%
 \setcounter{chapter}{0}
-\renewcommand{\thechapter}{\Roman{chapter}}%
-\renewcommand{\theHchapter}{\Roman{chapter}}%
+\renewcommand{\thechapter}{E\arabic{chapter}}%
+\renewcommand{\theHchapter}{E\arabic{chapter}}%
 %
-\include{lyrics/willoughbys-beach}							
-\include{lyrics/teenage-gizzard}							
+\include{lyrics/anglesea}
+\include{lyrics/willoughbys-beach}
+\include{lyrics/teenage-gizzard}
 
 %======================================================================
 
 % Add lyrics (LPs)
 %
 \pagenumbering{arabic}
+\pagestyle{fancy}
+%
 \renewcommand{\chaptername}{Album}%
 \setcounter{chapter}{0}
 \renewcommand{\thechapter}{\arabic{chapter}}%
 \renewcommand{\theHchapter}{\arabic{chapter}}%
 %
-\include{lyrics/12-bar-bruise}								
-\include{lyrics/eyes-like-the-sky}                          
-\include{lyrics/float-along}								
-\include{lyrics/oddments}                                   
-\include{lyrics/im-in-your-mind-fuzz}						
-\include{lyrics/quarters}									
-\include{lyrics/paper-mache-dream-balloon}					
-\include{lyrics/nonagon-infinity}							
-\include{lyrics/flying-microtonal-banana}					
-\include{lyrics/murder-of-the-universe}						
-\include{lyrics/sketches-of-brunswick-east}					
-\include{lyrics/polygondwanaland}							
-\include{lyrics/gumboot-soup}								
-\include{lyrics/fishing-for-fishies}						
-\include{lyrics/infest-the-rats-nest}						
-\include{lyrics/kg.tex}										
-\include{lyrics/lw.tex}										
-\include{lyrics/butterfly-3000}								
-\include{lyrics/made-in-timeland.tex}						
-\include{lyrics/omnium-gatherum.tex}                        
-\include{lyrics/ice-death-planets-mushrooms-lava.tex}       
-\include{lyrics/laminated-denim}							
-\include{lyrics/changes}									
-\include{lyrics/petrodragonic-apocalypse}					
-\include{lyrics/the-silver-cord}							
-\include{lyrics/flight-b741}								
-\include{lyrics/phantom-island}								
-\include{lyrics/alien-metal}								
-\include{lyrics/entropy}								
+\include{lyrics/12-bar-bruise}
+\include{lyrics/eyes-like-the-sky}
+\include{lyrics/float-along}
+\include{lyrics/oddments}
+\include{lyrics/im-in-your-mind-fuzz}
+\include{lyrics/quarters}
+\include{lyrics/paper-mache-dream-balloon}
+\include{lyrics/nonagon-infinity}
+\include{lyrics/flying-microtonal-banana}
+\include{lyrics/murder-of-the-universe}
+\include{lyrics/sketches-of-brunswick-east}
+\include{lyrics/polygondwanaland}
+\include{lyrics/gumboot-soup}
+\include{lyrics/fishing-for-fishies}
+\include{lyrics/infest-the-rats-nest}
+\include{lyrics/kg.tex}
+\include{lyrics/lw.tex}
+\include{lyrics/butterfly-3000}
+\include{lyrics/made-in-timeland.tex}
+\include{lyrics/omnium-gatherum.tex}
+\include{lyrics/ice-death-planets-mushrooms-lava.tex}
+\include{lyrics/laminated-denim}
+\include{lyrics/changes}
+\include{lyrics/petrodragonic-apocalypse}
+\include{lyrics/the-silver-cord}
+\include{lyrics/flight-b741}
+\include{lyrics/phantom-island}
+\include{lyrics/alien-metal}
+\include{lyrics/entropy}
 
 %======================================================================
 
@@ -75,25 +98,15 @@
 %
 \clearpage
 \pagenumbering{roman}
+\pagestyle{plain}
+%
 \renewcommand\chaptername{Appendix}%
 \setcounter{chapter}{0}
 \renewcommand{\thechapter}{}%
 \renewcommand{\theHchapter}{}%
+%
 \setcounter{section}{0}
 \renewcommand{\thesection}{\arabic{section}}%
-\pagestyle{plain}
-
-% Print table of contents
-%
-\iftex4ht
-	% no TOC added here
-\else
-	\phantomsection
-	\addcontentsline{toc}{chapter}{Contents}
-	\renewcommand{\contentsname}{Table of Contents}
-	\tableofcontents
-	\thispagestyle{plain}
-\fi
 
 % Print liner notes
 %
