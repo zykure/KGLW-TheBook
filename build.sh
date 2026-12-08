@@ -4,6 +4,8 @@
 # Creates PDF, EPUB and MOBI files in the `dist/` directory.
 # The temporary `build/` directory can be removed afterwards.
 
+set -o pipefail
+
 REPO_ROOT="$(realpath -e $(dirname $0))"
 
 echo "-- Build started in ${REPO_ROOT}"
@@ -28,6 +30,10 @@ echo
 echo "-- Building PDF ..."
 pushd ${BUILD_DIR}
 pdflatex -output-format=pdf thebook.tex || exit $?
+
+popd
+exit 0
+
 pdflatex -output-format=pdf thebook.tex || exit $?
 makeindex thebook.idx || exit $?
 pdflatex -output-format=pdf thebook.tex || exit $?

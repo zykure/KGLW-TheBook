@@ -1,13 +1,16 @@
 \input{preamble.tex}
 
+%%%
 \begin{document}
 
 %======================================================================
 
 % Make title page
+%
 \maketitle
 
 % Make frontmatter page
+%
 \include{frontmatter.tex}
 \pagebreak
 
@@ -16,56 +19,60 @@
 %======================================================================
 
 % Add lyrics (EPs)
+%
 \pagenumbering{Roman}
 \renewcommand\chaptername{EP}%
 \setcounter{chapter}{0}
 \renewcommand{\thechapter}{\Roman{chapter}}%
 \renewcommand{\theHchapter}{\Roman{chapter}}%
 %
-\include{lyrics/willoughbys-beach}							% DONE
-\include{lyrics/teenage-gizzard}							% DONE
+\include{lyrics/willoughbys-beach}							
+\include{lyrics/teenage-gizzard}							
 
 %======================================================================
 
 % Add lyrics (LPs)
+%
 \pagenumbering{arabic}
 \renewcommand{\chaptername}{Album}%
 \setcounter{chapter}{0}
 \renewcommand{\thechapter}{\arabic{chapter}}%
 \renewcommand{\theHchapter}{\arabic{chapter}}%
 %
-\include{lyrics/12-bar-bruise}								% DONE
-\include{lyrics/eyes-like-the-sky}                          % DONE
-\include{lyrics/float-along}								% DONE
-\include{lyrics/oddments}                                   % DONE
-\include{lyrics/im-in-your-mind-fuzz}						% DONE
-\include{lyrics/quarters}									% DONE
-\include{lyrics/paper-mache-dream-balloon}					% DONE
-\include{lyrics/nonagon-infinity}							% DONE
-\include{lyrics/flying-microtonal-banana}					% DONE
-\include{lyrics/murder-of-the-universe}						% DONE
-\include{lyrics/sketches-of-brunswick-east}					% DONE
-\include{lyrics/polygondwanaland}							% DONE
-\include{lyrics/gumboot-soup}								% DONE
-\include{lyrics/fishing-for-fishies}						% DONE
-\include{lyrics/infest-the-rats-nest}						% DONE
-\include{lyrics/kg.tex}										% DONE
-\include{lyrics/lw.tex}										% DONE
-\include{lyrics/butterfly-3000}								% DONE
-\include{lyrics/made-in-timeland.tex}						% DONE
-\include{lyrics/omnium-gatherum.tex}                        % DONE
-\include{lyrics/ice-death-planets-mushrooms-lava.tex}       % DONE
-\include{lyrics/laminated-denim}							% DONE
-\include{lyrics/changes}									% DONE
-\include{lyrics/petrodragonic-apocalypse}					% DONE
-\include{lyrics/the-silver-cord}							% DONE
-\include{lyrics/flight-b741}								% DONE
-\include{lyrics/phantom-island}								% DONE
-\include{lyrics/alien-metal}								% DONE
+\include{lyrics/12-bar-bruise}								
+\include{lyrics/eyes-like-the-sky}                          
+\include{lyrics/float-along}								
+\include{lyrics/oddments}                                   
+\include{lyrics/im-in-your-mind-fuzz}						
+\include{lyrics/quarters}									
+\include{lyrics/paper-mache-dream-balloon}					
+\include{lyrics/nonagon-infinity}							
+\include{lyrics/flying-microtonal-banana}					
+\include{lyrics/murder-of-the-universe}						
+\include{lyrics/sketches-of-brunswick-east}					
+\include{lyrics/polygondwanaland}							
+\include{lyrics/gumboot-soup}								
+\include{lyrics/fishing-for-fishies}						
+\include{lyrics/infest-the-rats-nest}						
+\include{lyrics/kg.tex}										
+\include{lyrics/lw.tex}										
+\include{lyrics/butterfly-3000}								
+\include{lyrics/made-in-timeland.tex}						
+\include{lyrics/omnium-gatherum.tex}                        
+\include{lyrics/ice-death-planets-mushrooms-lava.tex}       
+\include{lyrics/laminated-denim}							
+\include{lyrics/changes}									
+\include{lyrics/petrodragonic-apocalypse}					
+\include{lyrics/the-silver-cord}							
+\include{lyrics/flight-b741}								
+\include{lyrics/phantom-island}								
+\include{lyrics/alien-metal}								
+\include{lyrics/entropy}								
 
 %======================================================================
 
-% Add extras
+% Add extras (appendix)
+%
 \clearpage
 \pagenumbering{roman}
 \renewcommand\chaptername{Appendix}%
@@ -77,6 +84,7 @@
 \pagestyle{plain}
 
 % Print table of contents
+%
 \iftex4ht
 	% no TOC added here
 \else
@@ -88,19 +96,23 @@
 \fi
 
 % Print liner notes
+%
 \clearpage
 \include{notes}
 
 % Print song index
+%
 \clearpage
 \phantomsection
-\printindex[songs]
 \label{ref:index:songs}
+\printindex[songs]
 
 % Print word index
+%
 \clearpage
 \phantomsection
-\printindex
 \label{ref:index:words}
+\printindex
 
 \end{document}
+%%%
