@@ -1,8 +1,15 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
+#
+# Read the `_dist/all_lyrics.json` file and count the words in the entire collection.
+# Produce a few output plots `_plots/word-*.png` that show different histograms of the word frequency.
 
-import sys, json
+import json
 import matplotlib.pyplot as plt
 from matplotlib import cm, colors
+
+PNG_OUTFILE_PREFIX = "_plots/words"
+JSON_INFILE = "_dist/all_lyrics.json"
+WORDLIST_DIR = "ext/verachell/English-word-lists-parts-of-speech-approximate"
 
 # Allowed characters to keep (any others are removed from words)
 PRINTABLE_CHARS = \
@@ -27,7 +34,7 @@ SHOW_PLOTS = True
 ##
 
 def read_lyrics():
-    with open('all_lyrics.json') as f:
+    with open(JSON_INFILE) as f:
         lyrics = json.loads(f.read())
     return lyrics
 
@@ -111,7 +118,7 @@ def plot_stats(sorted_stats, num_total: int, num_excluded: int, title: str, cmap
     plt.suptitle(f'Top-{num_words:d} of most used words in Gizz songs', fontsize=16)
     plt.tight_layout()
 
-    filename = f"words-{title}.png"
+    filename = f"{PNG_OUTFILE_PREFIX}-{title}.png"
     plt.savefig(filename, dpi=100)
 
     print(f"Plot saved to file: {filename}")
@@ -137,9 +144,8 @@ plot_stats(*result, title="all", cmap="Spectral")
 wordlist_incl = []
 wordlist_excl = []
 
-#wordlist_incl = read_wordlist('top_english_nouns_lower_20000')
-wordlist_incl += read_wordlist('English-word-lists-parts-of-speech-approximate/nouns/mostly-nouns')
-wordlist_incl += read_wordlist('English-word-lists-parts-of-speech-approximate/nouns/mostly-plural-nouns')
+wordlist_incl += read_wordlist(f'{WORDLIST_DIR}/nouns/mostly-nouns')
+wordlist_incl += read_wordlist(f'{WORDLIST_DIR}/nouns/mostly-plural-nouns')
 
 result = get_stats(lyrics, wordlist_incl, wordlist_excl)
 plot_stats(*result, title="nouns", cmap="Blues_r")
@@ -149,10 +155,9 @@ plot_stats(*result, title="nouns", cmap="Blues_r")
 wordlist_incl = []
 wordlist_excl = []
 
-#wordlist_incl = read_wordlist('top_english_verbs_lower_20000')
-wordlist_incl += read_wordlist('English-word-lists-parts-of-speech-approximate/verbs/mostly-verbs-infinitive')
-wordlist_incl += read_wordlist('English-word-lists-parts-of-speech-approximate/verbs/mostly-verbs-present-tense')
-wordlist_incl += read_wordlist('English-word-lists-parts-of-speech-approximate/verbs/mostly-verbs-past-tense')
+wordlist_incl += read_wordlist(f'{WORDLIST_DIR}/verbs/mostly-verbs-infinitive')
+wordlist_incl += read_wordlist(f'{WORDLIST_DIR}/verbs/mostly-verbs-present-tense')
+wordlist_incl += read_wordlist(f'{WORDLIST_DIR}/verbs/mostly-verbs-past-tense')
 
 result = get_stats(lyrics, wordlist_incl, wordlist_excl)
 plot_stats(*result, title="verbs", cmap="Reds_r")
@@ -162,11 +167,8 @@ plot_stats(*result, title="verbs", cmap="Reds_r")
 wordlist_incl = []
 wordlist_excl = []
 
-#wordlist_excl += read_wordlist('top_english_conjs_lower_500') # conjunctions
-#wordlist_excl += read_wordlist('top_english_dets_lower_500') # determiners/articles
-#wordlist_excl += read_wordlist('top_english_prons_lower_10000') # pronouns
-wordlist_excl += read_wordlist('English-word-lists-parts-of-speech-approximate/other-categories/mostly-conjunctions')
-wordlist_excl += read_wordlist('English-word-lists-parts-of-speech-approximate/other-categories/mostly-prepositions')
+wordlist_excl += read_wordlist(f'{WORDLIST_DIR}/other-categories/mostly-conjunctions')
+wordlist_excl += read_wordlist(f'{WORDLIST_DIR}/other-categories/mostly-prepositions')
 
 result = get_stats(lyrics, wordlist_incl, wordlist_excl)
 plot_stats(*result, title="custom", cmap="Greens_r")

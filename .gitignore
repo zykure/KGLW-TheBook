@@ -2,4 +2,4 @@
 *~
 *.bak
 *.log
-build/
+_build/

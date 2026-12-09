@@ -1,8 +1,8 @@
 #!/bin/bash
 #
 # Build the ebook from LaTeX sources.
-# Creates PDF, EPUB and MOBI files in the `dist/` directory.
-# The temporary `build/` directory can be removed afterwards.
+# Creates PDF, EPUB and MOBI files in the `_dist/` directory.
+# The temporary `_build/` directory can be removed afterwards.
 
 set -e -o pipefail
 
@@ -11,8 +11,8 @@ REPO_ROOT="$(realpath -e $(dirname $0))"
 echo "-- Build started in ${REPO_ROOT}"
 
 SRC_DIR="${REPO_ROOT}/src"
-BUILD_DIR="${REPO_ROOT}/build"
-DIST_DIR="${REPO_ROOT}/dist"
+BUILD_DIR="${REPO_ROOT}/_build"
+DIST_DIR="${REPO_ROOT}/_dist"
 
 if [[ ! -f "${SRC_DIR}/images/cover-image.xbb" ]]; then
     echo

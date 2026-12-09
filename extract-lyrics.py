@@ -1,10 +1,18 @@
 #!/usr/bin/env python3
+#
+# Scan all LaTeX files in `src/lyrics` and collect lines of text without markup.
+# Generate the output file `_dist/all_lyrics.json` that can be used by external tools,
+# e.g. the Gizz browsergame at: https://zykure.github.io/what-the-gizz/
 
+import glob
 import json
 import re
 import sys
 
 ########################################
+
+JSON_OUTFILE = "_dist/all_lyrics.json"
+TEX_INFILES = glob.glob("src/lyrics/*.tex")
 
 # Regex to find LaTeX comments
 COMMENT_REGEX = re.compile(r"%(.*)$", re.DOTALL)
@@ -19,8 +27,8 @@ SPLIT_REGEX = re.compile(r"([.:…?!]\s|\s\(|\)\s|\.''\s)")
 SYMBOL_REPLACEMENTS = {
     '~': ' ',
     '\\': '',
-    '\$': '$',
-    '\&': '&',
+    '\\$': '$',
+    '\\&': '&',
     "``": '"',
     "''": '"',
     "--": '-',
@@ -33,6 +41,8 @@ SYMBOL_REPLACEMENTS_ALL = {
 }
 
 SYMBOL_REPLACEMENTS_ALL.update(SYMBOL_REPLACEMENTS)
+
+########################################
 
 def replace_symbols(text: str, replace_all: bool = False):
     """Replace special characters in text.
@@ -89,7 +99,7 @@ class Song:
             'album': self.album_name,
             'lyrics': self.lyrics,
         }
-        
+
     def count_lines(self):
         return len(self.lyrics)
 
@@ -154,20 +164,15 @@ class AlbumCollection:
 
 ########################################
 
-if len(sys.argv) < 3:
-    print(f"Usage: {sys.argv[0]} <outfile.json> <infile1.tex> [<infile2.tex> ...]")
-    sys.exit(1)
-
-outfile = sys.argv[1]
-
 album_list = AlbumCollection()
 
-for infile in sys.argv[2:]:
+print(f"Processing {len(TEX_INFILES)} input files ...")
+for infile in TEX_INFILES:
 
     print(f"Reading input file: {infile}")
     with open(infile, 'r') as f:
         current_album, current_song = None, None
-        
+
         # Iterate through file, line by line
         for line in f.readlines():
 
@@ -185,24 +190,24 @@ for infile in sys.argv[2:]:
                     album_name = replace_symbols(arg)
                     current_album = Album(album_name)
                     album_list.add_album(current_album)
-                    
+
                     line = line[:p0] + line[p1:]
                     break
-                    
+
                 elif cmd == 'song':
                     # Update current song : \song{foo}
                     song_name = replace_symbols(arg)
                     print(arg, song_name)
                     current_song = Song(song_name, album_name)
                     current_album.add_song(current_song)
-                    
+
                     line = line[:p0] + line[p1:]
                     break
-                    
+
                 elif cmd == 'word':
                     # Handle indexed words : \word{foo} -> foo
                     line = line[:p0] + arg.strip() + line[p1:]
-                    
+
                 else:
                     # Ignore any other commands
                     line = line[:p0] + line[p1:]
@@ -235,8 +240,8 @@ print(f"  {album_list.count_lines()} lines of lyrics.")
 
 # Save lyrics database as JSON
 print()
-print(f"Writing output file: {outfile}")
-with open(outfile, 'w') as f:
+print(f"Writing output file: {JSON_OUTFILE}")
+with open(JSON_OUTFILE, 'w') as f:
     data = album_list.as_dict()
     json.dump(data, f, indent=2)
 
