@@ -95,7 +95,17 @@
     }{%
         \index[songs]{#1}%
     }%
-\nopagebreak%
+    \nopagebreak%
+}
+
+\newcommand{\songlabel}[1]{%
+    \label{#1}%
+    \begin{center}%
+        \textscale{.75}{Find the liner notes for this album on page~\pageref{notes:#1} in the
+        appendix.}%
+    \end{center}%
+    \vspace{.4\baselineskip}%
+    \nopagebreak%
 }
 
 % Add credits for song lyrics ("Written by: xyz").
