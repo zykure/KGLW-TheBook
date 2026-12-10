@@ -21,7 +21,7 @@ COMMENT_REGEX = re.compile(r"%(.*)$", re.DOTALL)
 COMMAND_REGEX = re.compile(r"\\([A-Za-z]+)(\[.*\])?\{(.*?)\}", re.MULTILINE | re.DOTALL)
 
 # Regex to split lines into segments
-SPLIT_REGEX = re.compile(r"([.:…?!]\s|\s\(|\)\s|\.''\s)")
+SPLIT_REGEX = re.compile(r"([.:…?!]\s|\s\(|\)\s)")
 
 # Replacement table for LaTeX symbols (for song titles, etc.)
 SYMBOL_REPLACEMENTS = {
@@ -48,7 +48,7 @@ def replace_symbols(text: str, replace_all: bool = False):
     """Replace special characters in text.
 
     Example:
-        replace_symbols("``Hello world.'' \\") -> "Hello world."
+        replace_symbols("``Hello world''. \\") -> "Hello world.".
         replace_symbols("Hello (world.)", replace_all=True) -> "Hello world."
     """
     replacements = SYMBOL_REPLACEMENTS_ALL if replace_all \

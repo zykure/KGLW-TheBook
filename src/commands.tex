@@ -84,6 +84,20 @@
     \nopagebreak%
 }
 
+\NewDocumentCommand{\songannotated}{O{} O{} m m}{%
+    \ifthenelse{\equal {#2}{}}{%
+        \section[#3]{#3~\protect\footnote{~#4}}%
+    }{%
+        \section[#2]{#3~\protect\footnote{~#4}}%
+    }%
+    \ifthenelse{\equal {#1}{}}{%
+        \index[songs]{#3}%
+    }{%
+        \index[songs]{#1}%
+    }%
+\nopagebreak%
+}
+
 % Add credits for song lyrics ("Written by: xyz").
 % args: text
 \newcommand{\writtenby}[1]{%
@@ -153,4 +167,10 @@
 % args: text
 \newcommand{\annotate}[1]{%
 	~\footnote{~#1}%
+}
+
+% Add an ellipsis mark to the song lyrics (where repeated lines are skipped.)
+% args: none
+\newcommand{\continued}{%
+    \emph{[…]}%
 }
